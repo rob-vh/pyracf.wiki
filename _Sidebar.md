@@ -6,3 +6,5 @@
 - [Advanced Usage](Advanced)
 - [Methods](Methods)
 - [Properties](Properties)
+  - [Static Properties](Properties#static-properties)
+  - [Dynamic Properties](Properties#dynamic-properties)
