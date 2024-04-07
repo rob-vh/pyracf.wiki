@@ -1,4 +1,5 @@
-[Home](Home) \
-[Installation](Installation) \
-[Basic Usage](Usage) \
-[Advanced Usage](Advanced)
+- [Home](Home) \
+- [Installation](Installation) \
+- [Basic Usage](Usage) \
+  - [Parsing](Usage#Parsing) \
+- [Advanced Usage](Advanced)
