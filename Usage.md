@@ -34,3 +34,20 @@ Once you tell pyRACF to start parsing your unload (via the `.parse()` function) 
 
 As you can see above, the status will be `Ready` once all the records have been parsed and the Panda DataFrames have been built.
 
+A typical parse-block therefore mostly looks something like this:
+
+    >>> from pyracf import RACF
+    >>> import time
+    >>> r = RACF(irrdbu00='/path/to/irrdbu00')
+    >>> r.parse()
+    >>> while r.status['status'] != "Ready":
+    ...   print('Parsing...')
+    ...   time.sleep(10)
+    ...
+    Parsing...
+    Parsing...
+    >>> r.status()
+    {'status': 'Ready', 'input-lines': 7137540, 'lines-read': 7137540, 'lines-parsed': 7137533, 'lines-per-second': 211951, 'parse-time': 33.6753}
+
+
+
