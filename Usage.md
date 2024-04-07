@@ -14,7 +14,7 @@ For more information on IRRDBU00 head on over to the [IBM Documentation](https:/
 
 Once you have your RACF database in IRRDBU00 format, send this over to the workstation where pyRACF is installed.
 
-## Parsing an unload
+## Parsing
 
     >>> from pyracf import RACF
     >>> r = RACF(irrdbu00='/path/to/irrdbu00')
@@ -48,6 +48,8 @@ A typical parse-block therefore mostly looks something like this:
     Parsing...
     >>> r.status()
     {'status': 'Ready', 'input-lines': 7137540, 'lines-read': 7137540, 'lines-parsed': 7137533, 'lines-per-second': 211951, 'parse-time': 33.6753}
+
+
 
 
 
