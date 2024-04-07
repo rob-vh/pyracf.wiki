@@ -1,6 +1,6 @@
 # Installation
 
-pyRACF is hosted at [pypi.org](https://pypi.org/project/pyracf/]) and can therefore be installed via
+Becuase pyRACF is hosted at [pypi.org](https://pypi.org/project/pyracf/]) you can install it easily via
 
     pip install pyracf
 
