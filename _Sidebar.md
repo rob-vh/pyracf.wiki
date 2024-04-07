@@ -1,5 +1,4 @@
-[Home](Home)
-
-[Installation](Installation)
-
-[Usage](Usage)
+[Home](Home) \
+[Installation](Installation) \
+[Basic Usage](Usage) \
+[Advanced Usage](Advanced)
