@@ -51,7 +51,7 @@ A typical parse-block therefore mostly looks something like this:
 ## Fancy Parsing
 For a command-line interface the pyRACF module has a `.parse_fancycli()` method that will implement the above loop in a somewhat graphical manner. It will show you all the record types that are selected for parsing and give you a nice overview at the end. 
 
-    >>> r = RACF(irrdbu00='pyracf/irrdbu00')
+    >>> r = RACF(irrdbu00='/path/to/irrdbu00')
     >>> r.parse_fancycli()
     24-04-07 16:53:28 - parsing pyracf/irrdbu00
     24-04-07 16:53:28 - selected recordtypes: 0100,0101,...
