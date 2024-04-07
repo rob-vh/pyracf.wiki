@@ -1,5 +1,4 @@
-# Basic Usage
-
+# Unload RACF
 In order to work with RACF-unloads you'll first need an IRRDBU00-unload. You can create this with the following JCL
 
     //UNLOAD   EXEC PGM=IRRDBU00,PARM=NOLOCKINPUT
@@ -49,7 +48,18 @@ A typical parse-block therefore mostly looks something like this:
     >>> r.status()
     {'status': 'Ready', 'input-lines': 7137540, 'lines-read': 7137540, 'lines-parsed': 7137533, 'lines-per-second': 211951, 'parse-time': 33.6753}
 
+## Fancy Parsing
+For a command-line interface the pyRACF module has a `.parse_fancycli()` method that will implement the above loop in a somewhat graphical manner. It will show you all the record types that are selected for parsing and give you a nice overview at the end. 
 
+    >>> r = RACF(irrdbu00='pyracf/irrdbu00')
+    >>> r.parse_fancycli()
+    24-04-07 16:53:28 - parsing pyracf/irrdbu00
+    24-04-07 16:53:28 - selected recordtypes: 0100,0101,...
+    24-04-07 16:53:55 - progress: ▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉▉ (100.00%)
+    24-04-07 16:54:07 - recordtype 0100 -> 23991 records parsed
+    24-04-07 16:54:07 - recordtype 0101 -> 23990 records parsed
+    ...
+    24-04-07 16:54:07 - total parse time: 38.597577 seconds
 
 
 
