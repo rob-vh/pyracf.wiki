@@ -2,6 +2,8 @@
 
 The data tables described in [Data Table Properties](DataFrames#data-table-properties) present many entries.  To find entries you can use standard pandas methods, or one of the methods specific for the RACF tables, relying on the index structure of these DataFrames.  The result of these selections is another DataFrame.
 
+In the examples below, `r` is a RACF object created from [parsing](Parsing#parsing).
+
 ## Selection Methods
 
 The data tables are designed with an index to allow fast access and merging, but also provide easy to use selection capabilities.  Depending on the entity type or RACF attribute stored in the table, one or more fields are assigned as index fields.  These same index fields, in the same order, can be used with the following selection methods.
@@ -29,11 +31,11 @@ SYS2.RACFDS.BACKUP
 SYS2.**
 ```
 
-For general resouce profiles, you specify the class name and the profile key, as literals or patterns, for example
+For general resource profiles, you specify the class name and the profile key, as literals or patterns, for example
 ```
-r.generals.rfilter('FACILITY', 'BPX.**')    # all FACILITY profiles starting with BPX
-r.generals.rfilter('**', 'BPX.**')          # all general resource profiles starting with BPX
-r.generals.rfilter('UNIXPRIV')              # all UNIXPRIV profiles
+r.generals.gfilter('FACILITY', 'BPX.**')    # all FACILITY profiles starting with BPX
+r.generals.gfilter('**', 'BPX.**')          # all general resource profiles starting with BPX
+r.generals.gfilter('UNIXPRIV')              # all UNIXPRIV profiles
 
 ```
 
@@ -43,7 +45,7 @@ r.datasetAccess.gfilter('**', 'IBMUSER')         # dataset profiles where IBMUSE
 r.datasetAccess.gfilter('SYS1.**', None, 'UPDATE')   # IDs with UPDATE PERMIT on a SYS1 dataset profile
 r.datasetConditionalAccess.gfilter(None, '*')    # dataset where ID(*) has conditional access
 
-r.generalAccesss.rfilter('UNIXPRIV', '**', '**', 'UPDATE')   # UPDATE on a UNIXPRIV profile
+r.generalAccesss.gfilter('UNIXPRIV', '**', '**', 'UPDATE')   # UPDATE on a UNIXPRIV profile
 
 ```
 
@@ -51,6 +53,7 @@ For group and user profiles, only one parameter is needed.  Two parameters can b
 ```
 r.groups.gfilter('CSF*')
 r.users.gfilter('IBM*')
+
 r.connectData.gfilter('SYS%')   # users connected to SYS1, SYS2, etc.
 r.connectData.gfilter('**', '%%%%PROD')   # groups connected to PROD user IDs
 ```
@@ -64,12 +67,12 @@ FrozenList(['_CLASS_NAME', '_NAME'])
 If there is no matching value, an empty DataFrame will be produced.
 
 ### `.rfilter( '<regex>', '<regex>', ...  )`
-The `.rfilter` method provides regular expression matching to the index fields of the DataFrame.  The characters `*` and `.` in these patterns are prefixed with \ by rfilter, so they naturally search for `*` and `.` in the the values in the RACF fields.  To use `+` as a substitute for `*` and `\S` or `[A-Z0-9@#$&]` if you must find a qualifier.
+The `.rfilter` method provides regular expression matching to the index fields of the DataFrame.  Remember that `*` and `.` in these patterns have a special significance, so prefix them with `\` if you want to search for `*` and `.` in  the RACF fields.
 ```
-r.datasets.rfilter('SYS[12].\S')   # SYS1 and SYS2 profiles 
+r.datasets.rfilter('SYS[12]\..*')   # SYS1 and SYS2 profiles 
 r.datasetConditionalAccess.rfilter(None, '\*')    # dataset where ID(*) has conditional access
-r.users.rfilter('\S+ADM')          # user IDs with ADM anywhere
-t.groups.rfilter('\S+USER$')       $ groups ending in USER
+r.users.rfilter('.*ADM')          # user IDs with ADM anywhere
+r.groups.rfilter('\S+USER$')       $ groups ending in USER
 ```
 
 ## Pandas Methods
@@ -77,11 +80,11 @@ t.groups.rfilter('\S+USER$')       $ groups ending in USER
 Data tables can also be processed with [standard methods documented for pandas](https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.html).
 
 ### `.loc[ '<value>',  '<value>', ...  ]`
-The exact value is looked up in the index field(s).  This method is very fast, but an ugly KeyError is issued when there is no exact match.  `.gfilter` also uses the index fields, but suppresses the KeyError.
+The exact value is looked up in the index field(s).  This method is very fast, but an ugly `KeyError` is issued when there is no exact match.  `.gfilter` also uses the index fields, but suppresses the `KeyError`.
 
 If there is one match, the result is given in a Series.  To ensure the result is passed back as a DataFrame, you can double up the square brackets.
 
-If the data table has more than one index field, and only one value is given in loc[ ], a DataFrame is produced with all entries for the value given.
+If the data table has more than one index field, and only one value is given in `.loc[ ]`, a DataFrame is produced with all entries for the value given.
 
 ```
 >>> r.users.loc['IBMUSER']
@@ -110,7 +113,7 @@ Name: (STARTED, ASCH.*), dtype: object
 
 Note:
 - .loc uses square brackets to specify the index value(s).
-- if a table has more than one index field, you may specify one, or several, as long as they are in the right order.
+- if a table has more than one index field, you may specify one or several, as long as they are in the right order.
 - if a table has more than one index field and you use the double brackets method, specify the index values as a tuple.
 
 
@@ -129,24 +132,29 @@ r.datasetAccess.loc[ ~ ( (r.datasetAccess.DSACC_AUTH_ID.isin(r.users.index) )
 ```
 
 Note:
-- .loc uses square brackets to specify the index value(s).
+- .loc uses square brackets to specify the selection.
+- yes, you have to enter the full names of the data table inside the brackets.
 - use `.r.users.columns` to find the name of the columns in a table.
 - .loc[ ] with one array is somewhat intuitive, with two or more arrays, each selection must be captured in parentheses, and the groups combined with the logical operators `&`, `|` and `~`.
 
 ### `.query( '<query string>' )`
-The `.query` method makes it easier to search for records with values in some fields, but documentation about the detailed syntax is hard to find.  Also, you must write your query with two levels of quotes, one to enclose the query and another to specify literal strings.  At least you do not have to refer to the table name in the query.
+The `.query` method makes it easier to search for records with values in specific fields, but documentation about the detailed syntax is hard to find.  Here are some [examples](https://pythonmldaily.com/posts/pandas-dataframe-query-method-syntax-options) and [some more](https://www.google.com/search?q=pandas+query+method).  Also, you must write your query with two levels of quotes, one to enclose the query and another to specify literal strings.  At least you do not have to refer to the table name in the query.
 
-Like most methods, the result of one `.query()` can be passed into another.  The `\` serves as a continuation mark, like `,` in JCL.
+Like most methods, the result of one `.query()` can be passed (or chained) into another.  The `\` serves as a continuation mark, like `,` in JCL.
 ```
 r.users.query("USBD_SPECIAL=='YES' or USBD_OPER=='YES' or USBD_AUDITOR=='YES' or USBD_ROAUDIT=='YES'")\
        .query("USBD_REVOKE=='YES'")
 
 r.datasets.query("DSBD_UACC==['UPDATE','CONTROL','ALTER']")  # datasets with UACC>READ
 ```
+You can also correlate fields in one table with entries in another table.
+```
+r.datasets.query("DSBD_OWNER_ID in @r.specials.index")   # system special user forgot to remove themselves from dataset OWNER( )
+```
 
 ## Data presentation methods
 
-### `acl( permits=True, explode=False, resolve=False, admin=False, access=None, allows=None, sort="profile" )`
+### `.acl( permits=True, explode=False, resolve=False, admin=False, access=None, allows=None, sort="profile" )`
 
 The `.acl` method can be used on DataFrames with dataset and general resource profile, and on the corresponding access frames, to present various views of the access controls defined in these profiles.
 
