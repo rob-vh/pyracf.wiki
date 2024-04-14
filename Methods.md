@@ -151,6 +151,10 @@ You can also correlate fields in one table with entries in another table.
 ```
 r.datasets.query("DSBD_OWNER_ID in @r.specials.index")   # system special user forgot to remove themselves from dataset OWNER( )
 ```
+You can find all entries in .users that have a group connection to SYSPROG as follows.  This references the user ID in index field `r.users._NAME` with the IDs connected to SYSPROG via the index:
+```
+r.users.query("_NAME in @r.connect('SYSPROG').index")
+```
 
 ## Data presentation methods
 

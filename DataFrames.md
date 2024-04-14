@@ -114,6 +114,9 @@ Some of these properties have been extended for easier reporting:
 Combines fields from USER profiles (0205) and GROUP profiles (0102).  The `GPMEM_AUTH` field shows group connect authority, whereas all other field names start with `USCON`.
 This property should be used for most connect group analysis, instead of `.connects` and `.groupConnect`.
 
+### `.datasets`  and `.generals`
+Column `IDSTAR_ACCESS` is added by selecting records from `.datasetAccess` and `.generalAccess` referencing ID(*).  The higher value of _prefix_\_UACC and IDSTAR\_ACCESS is stored in `ALL_USER_ACCESS` indicating the access level granted to all RACF defined users, except when restricted by specific access.
+
 ### `.SSIGNON`
 Returns a combined DataFrame of the DataFrames `._generalSSIGNON` en `.generals`, copying the `GRBD_APPL_DATA` field to show if replay protection is available for the passticket.
 
@@ -158,7 +161,16 @@ Returns a data frame with 1 record from .users when the user ID is found, or an 
 
 Returns a data frame with record(s) from .connectData, fitting the parameters exactly, or an empty frame.  For example, `r.connect('SYS1','IBMUSER')`
 
-If one of the parameters is written as None, or the second parameter is omitted, all profiles matching the specified parameter are shown.  For example, `r.connect('SYS1')` shows all users connected to SYS1, whereas `r.connect(None, 'IBMUSER')` shows all the groups IBMUSER is member of.  Instead of None, you may specify `'**'`.
+If one of the parameters is written as None, or the second parameter is omitted, all profiles matching the specified parameter are shown, with one index level instead of the 2 index levels that .connectData holds.
+For example, `r.connect('SYS1')` shows all users connected to SYS1, whereas `r.connect(None, 'IBMUSER')` shows all the groups IBMUSER is member of.  Instead of None, you may specify `'**'`.
+
+You can find all entries in .users that have a group connection to SYSPROG as follows:
+```
+r.users.loc[r.users.USBD_NAME.isin(r.connect('SYSPROG').index)]
+or
+r.users.query("_NAME in @r.connect('SYSPROG').index")
+```
+These forms use the index structure of .connect, rather that the data, giving better speed.  The 2nd example references the index field `_NAME` rather than the data column `USBD_NAME`.
 
 ### `.dataset('<key>')`
 
