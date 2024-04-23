@@ -2,7 +2,40 @@
 
 ## Group Structure Properties
 
-PyRACF presents two views of the RACF group tree: the link between groups through superior groups and subgroups, and the link through OWNER fields.  These properties can be printed in two formats, and the underlying structure can also be accessed through a dictionary.
+PyRACF presents two views of the RACF group tree: the link between groups through superior groups and subgroups, and the link through OWNER fields.  These properties can be printed in two formats, the underlying structure can also be accessed through a dictionary, with superior levels as dict keys and the lower level groups as lists.
+```
+>>> r.ownertree
+{'ADCDMST': ['BLZCFG', 'BLZWRK', 'SSHDG', 'XACFG', 'XAGUESTG', 'XASRVG'],
+ 'IBMUSER': ['ADCD',
+  'BLZGRP',
+  'CEAGP',
+  'CFZADMGP',
+  'CFZSRVGP',
+  'CFZUSRGP',
+  'CIMGP',
+  'IMWEB',
+  'IYU',
+  'IYU0',
+  'IYU0RPAN',
+  'IYU0RPAW',
+  'IYU000',
+  'IZUADMIN',
+  'IZUNUSER',
+  'IZUSECAD',
+  'IZUUNGRP',
+  'IZUUSER',
+  'STCGROUP',
+  'SYSCTLG',
+  {'SYS1': ['DB2',
+    {'WEBGRP': ['EMPLOYEE', 'EXTERNAL']},
+    'ZOSCGRP',
+    'ZOSUGRP']},
+  'TEST',
+  'TTY',
+  'USERCAT',
+  'ZWEADMIN',
+  'ZWE100']}
+```
 
 ### `.grouptree`
 The grouptree property starts with SYS1 and shows how subgroups descend from SYS1.
@@ -91,7 +124,6 @@ Note, there may be several user IDs identified as starting point, these are refe
 
 ### `.setformat('<format>')`
 The default format used for printing the group structure trees is similar to the Unix `tree` command, and uses unicode box drawing characters.  If these characters prove difficult to process, an alternative format can be selected.  Valid format names are simple and unix.
-
 ```
 >>> r.grouptree.setformat('simple')
 >>> print(r.grouptree)
@@ -124,40 +156,37 @@ The default format used for printing the group structure trees is similar to the
  | ZWE100
 ```
 
-### `.tree`
-The group structure trees are stored as dictionaries, with superior levels as dict keys and the lower level groups as lists.  The dict can be accessed with the '.tree' property.
+### `.format('<format>')`
+`.format()` returns the printable format of the group tree in a `str`, suitable for further processing.  The default format is similar to the Unix `tree` command, and uses unicode box drawing characters.  If these characters prove difficult to process, an alternative format can be selected.  Valid format names are simple and unix.
 ```
->>> r.ownertree.tree
-{'ADCDMST': ['BLZCFG', 'BLZWRK', 'SSHDG', 'XACFG', 'XAGUESTG', 'XASRVG'],
- 'IBMUSER': ['ADCD',
-  'BLZGRP',
-  'CEAGP',
-  'CFZADMGP',
-  'CFZSRVGP',
-  'CFZUSRGP',
-  'CIMGP',
-  'IMWEB',
-  'IYU',
-  'IYU0',
-  'IYU0RPAN',
-  'IYU0RPAW',
-  'IYU000',
-  'IZUADMIN',
-  'IZUNUSER',
-  'IZUSECAD',
-  'IZUUNGRP',
-  'IZUUSER',
-  'STCGROUP',
-  'SYSCTLG',
-  {'SYS1': ['DB2',
-    {'WEBGRP': ['EMPLOYEE', 'EXTERNAL']},
-    'ZOSCGRP',
-    'ZOSUGRP']},
-  'TEST',
-  'TTY',
-  'USERCAT',
-  'ZWEADMIN',
-  'ZWE100']}
+>>> r.grouptree.format('simple')
+ SYS1
+ | ADCD
+ | BLZCFG
+ | BLZGRP
+ | BLZWRK
+ | CEAGP
+ | CFZADMGP
+ | CFZSRVGP
+ | CFZUSRGP
+ | CIMGP
+ | IMWEB
+ | IYU
+ | | IYU0
+ | | | IYU000
+ | | IYU0RPAN
+ | | IYU0RPAW
+ | IZUADMIN
+ | IZUNUSER
+ | IZUSECAD
+ | IZUUNGRP
+ | IZUUSER
+ | VSAMDSET
+ | WEBGRP
+ | | EMPLOYEE
+ | | EXTERNAL
+ | ZWEADMIN
+ | ZWE100
 ```
 
 ## Status Properties

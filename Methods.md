@@ -67,7 +67,7 @@ FrozenList(['_CLASS_NAME', '_NAME'])
 If there is no matching value, an empty DataFrame will be produced.
 
 ### `.rfilter( '<regex>', '<regex>', ...  )`
-The `.rfilter` method provides regular expression matching to the index fields of the DataFrame.  Remember that `*` and `.` in these patterns have a special significance, so prefix them with `\` if you want to search for `*` and `.` in  the RACF fields.
+The `.rfilter` method provides regular expression matching to the index fields of the DataFrame.  Remember that `*` and `.` in these patterns have a special significance, so prefix them with `\` if you want to search for `*` and `.` in the RACF fields.
 ```
 r.datasets.rfilter('SYS[12]\..*')   # SYS1 and SYS2 profiles 
 r.datasetConditionalAccess.rfilter(None, '\*')    # dataset where ID(*) has conditional access
@@ -84,15 +84,16 @@ The exact value is looked up in the index field(s).  This method is very fast, b
 
 If there is one match, the result is given in a Series.  To ensure the result is passed back as a DataFrame, you can double up the square brackets.
 
-If the data table has more than one index field, and only one value is given in `.loc[ ]`, a DataFrame is produced with all entries for the value given.
-
 ```
 >>> r.users.loc['IBMUSER']
 ... Series object
 
 >>> r.users.loc[['IBMUSER']]
 ... DataFrame
+```
 
+If the data table has more than one index field, and only one value is given in `.loc[ ]`, a DataFrame is produced with all entries for the value given.
+```
 >>> r.STDATA.loc['STARTED']
 ... DataFrame
 
@@ -155,6 +156,15 @@ You can find all entries in .users that have a group connection to SYSPROG as fo
 ```
 r.users.query("_NAME in @r.connect('SYSPROG').index")
 ```
+Query gives us access to the index field in the table, so we don't have to remember it's called _NAME:
+```
+r.users.query("index in @r.connect('SYSPROG').index")
+```
+You can also chain operators, for example to select the class of profiles first, considering that index based .loc[] is very fast and chaining it before query() drastically reduces the number entries query() has to test.
+```
+r.generalConditionalAccess.loc['OPERCMDS']\
+                          .query("GRCACC_CATYPE=='CONSOLE'")   # conditional permission for operator commands from (SDSF etc) console
+```
 
 ## Data presentation methods
 
@@ -206,3 +216,9 @@ r.datasets.gfilter('SYS1.**').acl(allows='UPDATE')  # permits with UPDATE, CONTR
 r.datasets.gfilter('SYS1.**').acl(allows='UPDATE',resolve=True)  # users that can make changes on SYS1 datasets
 
 ```
+To filter the output of `.acl()` you can chain `.query()`, referencing the column names like so:
+```
+r.datasets.gfilter('SYS1.**').acl(resolve=True).query("USER_ID=='IBMUSER'")   # access scope of IBMUSER in SYS1
+
+```
+

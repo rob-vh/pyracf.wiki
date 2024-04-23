@@ -127,7 +127,7 @@ Index(['GRST_RECORD_TYPE', 'GRST_NAME', 'GRST_CLASS_NAME', 'GRST_USER_ID',
        'GRST_GROUP_ID', 'GRST_TRUSTED', 'GRST_PRIVILEGED', 'GRST_TRACE'],
       dtype='object')
 ```
-## Data Table Indexes
+## Data Table Indices
 
 The data tables have index fields assigned to speed up access to entries and to determine "is this ID present in the .users table".  Index fields are automatically assigned (generally) as follows.  Note that the table prefix is omitted from the index names to ease table processing.
 
@@ -145,7 +145,7 @@ FrozenList(['_CLASS_NAME', '_NAME'])
 
 ## Data selection methods
 
-The data table properties return all profiles and profile data loaded from the RACF input source.  Since they typically return more than one entry, the property name represents a plural, such as `.users`.  To make selections you have to use methods such as `.loc[ ]`, `.query( )`, `.gfilter( )` or `rfilter( )`.
+The data table properties return all profiles and profile data loaded from the RACF input source.  Since they typically return more than one entry, the property name represents a plural, such as `.users`.  To make selections you have to use methods such as `.loc[ ]`, `.query( )`, `.gfilter( )` or `rfilter( )`, see [Pandas Methods](Methods#pandas-methods) for guidance and examples.
 
 In addition to the data table properties, data selection methods are available to retrieve one profile, or profiles from one class, with an easy syntax.  The parameter(s) to these properties are used as a literal search argument, and return entries that fully match the argument(s).  These properties typically have a name referring to the singular.
 
