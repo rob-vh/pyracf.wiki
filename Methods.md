@@ -71,8 +71,8 @@ The `.rfilter` method provides regular expression matching to the index fields o
 ```
 r.datasets.rfilter('SYS[12]\..*')   # SYS1 and SYS2 profiles 
 r.datasetConditionalAccess.rfilter(None, '\*')    # dataset where ID(*) has conditional access
-r.users.rfilter('.*ADM')          # user IDs with ADM anywhere
-r.groups.rfilter('\S+USER$')       $ groups ending in USER
+r.users.rfilter('.*ADM')            # user IDs with ADM anywhere
+r.groups.rfilter('\S+USER$')        # groups ending in USER
 ```
 
 ## Pandas Methods
@@ -112,6 +112,12 @@ Name: (STARTED, ASCH.*), dtype: object
 ... DataFrame
 ```
 
+By design, you specify index values as literals from the first level up, as in the previous examples.  However, if you have to search the table for a value on, say, the third level and show any values found on the first two levels, you cannot just type `None` in those levels.  Instead, you can use a "select anything" generator, enclose all selections in parentheses, and ensure that this tuple only acts on `axis=0` by adding a comma at the end.  This is how you would find all permits to ID(*) in general resource profiles:
+```
+r.generalAccess.loc[(slice(None),slice(None),'*'),]
+```
+This is exactly what `.gfilter('**','**','*')` would do, but more like a RACF person thinks.
+ 
 Note:
 - .loc uses square brackets to specify the index value(s).
 - if a table has more than one index field, you may specify one or several, as long as they are in the right order.
@@ -141,7 +147,7 @@ Note:
 ### `.query( '<query string>' )`
 The `.query` method makes it easier to search for records with values in specific fields, but documentation about the detailed syntax is hard to find.  Here are some [examples](https://pythonmldaily.com/posts/pandas-dataframe-query-method-syntax-options) and [some more](https://www.google.com/search?q=pandas+query+method).  Also, you must write your query with two levels of quotes, one to enclose the query and another to specify literal strings.  At least you do not have to refer to the table name in the query.
 
-Like most methods, the result of one `.query()` can be passed (or chained) into another.  The `\` serves as a continuation mark, like `,` in JCL.
+Like most methods, the result of one `.query()` can be passed (or chained) into another.  The `\` serves as a continuation mark, like `,` in JCL and Rexx.
 ```
 r.users.query("USBD_SPECIAL=='YES' or USBD_OPER=='YES' or USBD_AUDITOR=='YES' or USBD_ROAUDIT=='YES'")\
        .query("USBD_REVOKE=='YES'")
@@ -162,8 +168,9 @@ r.users.query("index in @r.connect('SYSPROG').index")
 ```
 You can also chain operators, for example to select the class of profiles first, considering that index based .loc[] is very fast and chaining it before query() drastically reduces the number entries query() has to test.
 ```
+# conditional permission for operator commands from (SDSF etc) console
 r.generalConditionalAccess.loc['OPERCMDS']\
-                          .query("GRCACC_CATYPE=='CONSOLE'")   # conditional permission for operator commands from (SDSF etc) console
+                          .query("GRCACC_CATYPE=='CONSOLE'")
 ```
 
 ## Data presentation methods
@@ -218,7 +225,8 @@ r.datasets.gfilter('SYS1.**').acl(allows='UPDATE',resolve=True)  # users that ca
 ```
 To filter the output of `.acl()` you can chain `.query()`, referencing the column names like so:
 ```
-r.datasets.gfilter('SYS1.**').acl(resolve=True).query("USER_ID=='IBMUSER'")   # access scope of IBMUSER in SYS1
-
+r.datasets.gfilter('SYS1.**')\
+          .acl(resolve=True)\
+          .query("USER_ID=='IBMUSER'")   # access scope of IBMUSER in SYS1 data sets
 ```
 
