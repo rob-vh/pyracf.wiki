@@ -13,4 +13,3 @@ make queries on your RACF database and explore its structure.
 For instance, there’s a function called `.revoked()` that will
 instantly return a dataframe of user records (recordtype 200,
 USBD) containing all the users that have been revoked.
-

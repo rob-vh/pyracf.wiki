@@ -1,12 +1,12 @@
 # Methods to use on DataFrames
 
-The data tables described in [Record types and properties](DataFrames.md#dataframes) present many entries.
+The data tables described in [Record types and properties](DataFrames#dataframes) present many entries.
 To find entries you can use standard pandas methods, or one of the
 methods specific for the RACF tables, relying on the index structure of
 these DataFrames. The result of these selections is another DataFrame.
 
 In the examples below, `r` is a RACF object created from
-[Parsing](LoadData.md#parsing).
+[Parsing](LoadData#parsing).
 
 <a id="selection-methods"></a>
 
@@ -576,7 +576,7 @@ r.datasets.find('SYS1.**')\
           .find(user='IBMUSER')
 ```
 
-### acl( ) syntax
+### .acl( ) syntax
 
 #### ProfileFrame.acl(permits=True, explode=False, resolve=False, admin=False, access=None, allows=None, sort='profile')
 

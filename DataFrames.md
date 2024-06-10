@@ -13,8 +13,7 @@ The following properties directly relate to the recordtypes, and mostly
 have field names starting with the value under Prefix.
 
 <!-- sphinx doesn't truncate or wrap the Property value when it exceeds the column width,
-so added _static/css/custom.css to make the table render properly.
-and, sigh, github does not seem to support a csv from a file, so we copy the csv inline. -->
+so added _static/css/custom.css to make the table render properly. -->
 
 <a id="dataframes"></a>
 
@@ -208,10 +207,10 @@ from the RACF input source. Since they typically return more than one
 entry, the property name represents a plural, such as `.users`.  There are 2 options to
 make selections:
 
-> * use standard pandas methods such as `.loc[ ]` and `.query( )`, see [Pandas Methods](Methods.md#pandas-methods), or
-> * use RACF specific methods such as `.find( )`, `.skip( )`, `.match( )`, or their deprecated versions `gfilter( )`, and `rfilter( )`, see [Selection Methods](Methods.md#selection-methods) for guidance and examples.
+> * use standard pandas methods such as `.loc[ ]` and `.query( )`, see [Pandas Methods](Methods#pandas-methods), or
+> * use RACF specific methods such as `.find( )`, `.skip( )`, `.match( )`, or their deprecated versions `gfilter( )`, and `rfilter( )`, see [Selection Methods](Methods#selection-methods) for guidance and examples.
 
-There is also a range of methods that select one entry from a specific DataFrame, when you know the name of the entry exactly, see [Methods to select specific entries](SpecificEntryFrames.md#specific-selection-methods).
+There is also a range of methods that select one entry from a specific DataFrame, when you know the name of the entry exactly, see [Methods to select specific entries](SpecificEntryFrames#specific-selection-methods).
 
 ## Analytic Properties
 
