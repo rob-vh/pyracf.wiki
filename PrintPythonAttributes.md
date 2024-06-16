@@ -266,7 +266,7 @@ The status field can have the following values:
 ### .parsed(*table name*)
 
 The `.parsed` method returns the number of records retrieved from the
-RACF input source, for a given table name or prefix. See [Record types and properties](DataFrames#dataframes)
+RACF input source, for a given table name or prefix. See [Record types and properties](DataFrames.md#dataframes)
 for valid prefix values.
 
 ```default

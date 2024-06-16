@@ -207,10 +207,10 @@ from the RACF input source. Since they typically return more than one
 entry, the property name represents a plural, such as `.users`.  There are 2 options to
 make selections:
 
-> * use standard pandas methods such as `.loc[ ]` and `.query( )`, see [Pandas Methods](Methods#pandas-methods), or
-> * use RACF specific methods such as `.find( )`, `.skip( )`, `.match( )`, or their deprecated versions `gfilter( )`, and `rfilter( )`, see [Selection Methods](Methods#selection-methods) for guidance and examples.
+> * use standard pandas methods such as `.loc[ ]` and `.query( )`, see [Pandas Methods](Methods.md#pandas-methods), or
+> * use RACF specific methods such as `.find( )`, `.skip( )`, `.match( )`, or their deprecated versions `gfilter( )`, and `rfilter( )`, see [Selection Methods](Methods.md#selection-methods) for guidance and examples.
 
-There is also a range of methods that select one entry from a specific DataFrame, when you know the name of the entry exactly, see [Methods to select specific entries](SpecificEntryFrames#specific-selection-methods).
+There is also a range of methods that select one entry from a specific DataFrame, when you know the name of the entry exactly, see [Methods to select specific entries](SpecificEntryFrames.md#specific-selection-methods).
 
 ## Analytic Properties
 
