@@ -51,6 +51,7 @@ contain the root `toctree` directive. -->
   * [pyracf.getOffsets module](pyracf#pyracf-getoffsets-module)
   * [pyracf.group_structure module](pyracf#module-pyracf.group_structure)
   * [pyracf.profile_field_rules module](pyracf#module-pyracf.profile_field_rules)
+  * [pyracf.profile_filter_keywords module](pyracf#module-pyracf.profile_filter_keywords)
   * [pyracf.profile_frame module](pyracf#module-pyracf.profile_frame)
   * [pyracf.profile_publishers module](pyracf#module-pyracf.profile_publishers)
   * [pyracf.racf_functions module](pyracf#module-pyracf.racf_functions)
