@@ -2,6 +2,15 @@
 
 ## Summary of changes
 
+### 0.9.1 (GID, UID without leading zeros, UACC and APPLID in CERT and KEYRING)
+
+- ProfilePublisher methods for GPOMVS, USOMVS, CERT and KEYRING tables
+- r.table() now uses the profile publisher method to return a df, instead of the df itself.
+- new property \_doc_stubs in ProfilePublisher with names of methods that are only there for ducmentation purposes, and should not be called
+- .find( ) and .skip( ) accept list specification of values, these must be literals, e.g.,
+  r.datasetAccess.find(None,None,[‘SYS1’,’SYS2’])
+  r.users.find(OWNER=[‘SYS1’,’SYS2’])
+
 ### 0.9.0 (rules, sphinx-autodoc, find, skip)
 
 - rule-based verification of profile fields
