@@ -17,6 +17,7 @@ contain the root `toctree` directive. -->
   * [Unload a RACF database](LoadData#unload-a-racf-database)
   * [Parsing](LoadData#parsing)
   * [Fancy Parsing](LoadData#fancy-parsing)
+  * [Pickles](LoadData#pickles)
 * [Data Table Properties](DataFrames)
   * [Connect information](DataFrames#connect-information)
   * [Extra fields added](DataFrames#extra-fields-added)
